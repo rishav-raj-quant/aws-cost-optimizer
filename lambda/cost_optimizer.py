@@ -846,9 +846,9 @@ def execute_real_action(resource_id, action, dry_run):
             "dry_run": dry_run,
             "resource_id": resource_id,
             "action": action,
-            "savings_realized": 0.0 if dry_run else 10.0, # Approximate value for UI feedback
+            "savings_realized": 0.0,  # Actual savings are not measured by this handler.
             "log": execution_log,
-            "message": f"Action {action} completed successfully."
+            "message": f"Action {action} completed; realized savings have not been calculated."
         })
         
     except ClientError as e:
