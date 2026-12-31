@@ -23,7 +23,7 @@ The code uses a small table of approximate prices for selected resource types. A
 
 ## Local use
 
-Run the local development server to inspect the mock dashboard. For cloud deployment, review the Terraform and Lambda code first and use a dedicated test account with least-privilege permissions.
+Run the local development server to inspect the mock dashboard. For cloud deployment, the API Gateway methods now require AWS_IAM authorization. The static browser dashboard does not sign requests with SigV4, so use the local mock server for the unauthenticated demo or place an authenticated backend/proxy in front of the deployed API. Review the IAM policy and Lambda actions first, use a dedicated test account, and keep mock mode enabled until the access controls and recovery plan are verified.
 
 ## Limitations
 
