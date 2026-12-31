@@ -1,7 +1,7 @@
 # IAM Role for Lambda Function
 resource "aws_iam_role" "lambda_role" {
   name        = "${var.resource_prefix}-lambda-role"
-  description = "Execution role for AWS Cost Optimizer Lambda to scan infrastructure and execute safe remediations."
+  description = "Execution role for AWS Cost Optimizer Lambda. The attached policy is read-only by default."
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -20,7 +20,7 @@ resource "aws_iam_role" "lambda_role" {
 # Granular IAM Policy for scanning and safe action remediations
 resource "aws_iam_policy" "lambda_policy" {
   name        = "${var.resource_prefix}-lambda-policy"
-  description = "Grants read-only scanner access and highly specific write privileges for cost optimization remediations."
+  description = "Grants read-only scanner access. Remediation permissions are not attached by default."
 
   policy = jsonencode({
     Version = "2012-10-17"
@@ -38,20 +38,6 @@ resource "aws_iam_policy" "lambda_policy" {
           "elasticloadbalancing:DescribeLoadBalancers",
           "elasticloadbalancing:DescribeTargetGroups",
           "cloudwatch:GetMetricStatistics"
-        ]
-        Resource = "*"
-      },
-      # 2. Optimization/Remediation Permissions (Strictly controlled actions)
-      {
-        Effect = "Allow"
-        Action = [
-          "ec2:StopInstances",
-          "ec2:DeleteVolume",
-          "ec2:ModifyVolume",
-          "ec2:ReleaseAddress",
-          "ec2:DeleteSnapshot",
-          "rds:StopDBInstance",
-          "elasticloadbalancing:DeleteLoadBalancer"
         ]
         Resource = "*"
       },
