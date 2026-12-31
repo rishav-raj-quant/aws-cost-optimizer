@@ -13,7 +13,7 @@ This repository contains a small AWS cost-review dashboard, a Lambda handler and
 
 The Lambda handler defaults to mock mode when `MOCK_MODE` is not set. In mock mode, the dashboard uses sample resources and simulates actions; no AWS resources are changed.
 
-If deployed with `MOCK_MODE=false`, the handler can use the AWS SDK to inspect resources and perform actions. Depending on the request, these include stopping EC2 or RDS instances, deleting EBS volumes or snapshots, releasing Elastic IP addresses, modifying EBS volume types and deleting load balancers.
+If deployed with `MOCK_MODE=false`, the handler can use the AWS SDK to inspect resources. The code also contains remediation branches for stopping EC2 or RDS instances, deleting EBS volumes or snapshots, releasing Elastic IP addresses, modifying EBS volume types and deleting load balancers. The default Terraform role is read-only, so those write actions will be denied unless a separate, carefully scoped remediation policy is attached.
 
 The `dry_run` request field defaults to `true`. The Terraform Lambda role has also been changed to read-only by default; it no longer receives the stop/delete/modify permissions needed for remediation. If you later add a separate remediation policy, scope it to tagged test resources and review backups, approvals and recovery procedures first.
 
